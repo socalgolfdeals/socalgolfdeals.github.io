@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fore-cast</title>
-<meta name="description" content="Rain check for the St. George tee times.">
+<meta name="description" content="Fore-cast: an hour-by-hour rain check for your tee time, with a keep, watch or cancel call.">
 <meta name="theme-color" content="#F6F1E6">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Fore-cast">
@@ -81,6 +81,51 @@
   footer{text-align:center;color:var(--muted);font-size:14px;font-style:italic;margin-top:8px;line-height:1.5}
   footer .label{display:block;margin-bottom:6px;font-style:normal}
   @media (max-width:360px){ h2{font-size:24px} .call{padding:5px 10px 4px;letter-spacing:.14em} .chart{gap:4px} }
+
+  .actions{display:flex;gap:18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+  .actions button,.linkbtn{font:inherit;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;background:none;border:0;padding:4px 0;color:var(--navy);cursor:pointer}
+  .actions button.del{color:var(--burgundy);margin-left:auto}
+  .btn{display:block;width:100%;font-family:"EB Garamond",serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;background:var(--navy);color:var(--ivory);border:0;border-radius:999px;padding:15px 18px 14px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+  .btns{display:grid;gap:12px;margin:4px 0 26px}
+  .welcome{text-align:center;padding:30px 22px 26px}
+  .welcome h2{margin:6px 0 10px}
+  .welcome p{margin:0 0 20px;color:var(--ink);font-size:17px}
+  .welcome .steps{list-style:none;padding:0;margin:0 0 22px;color:var(--muted);font-size:15.5px;font-style:italic}
+  .played{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--rule);color:var(--muted);font-size:15.5px}
+  .played b{font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .played span{white-space:nowrap}
+  .playedwrap{margin:0 0 24px}
+  .scrim{position:fixed;inset:0;background:rgba(28,43,69,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+  .sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;overflow-x:hidden;background:var(--paper);border-radius:20px 20px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;visibility:hidden;z-index:11;box-shadow:0 -12px 40px -20px rgba(28,43,69,.45)}
+  body.sheet-open{overflow:hidden}
+  body.sheet-open .scrim{opacity:1;pointer-events:auto}
+  body.sheet-open .sheet{transform:none;visibility:visible;transition-delay:0s}
+  .grab{width:40px;height:4px;border-radius:4px;background:var(--rule);margin:0 auto 12px}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .sheet-head h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;margin:0;color:var(--navy)}
+  .x{font:inherit;font-size:28px;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 6px}
+  .field{display:block;margin:16px 0 0;min-width:0;position:relative}
+  .field .label{display:block;margin-bottom:6px}
+  .field input{display:block;width:100%;min-width:0;max-width:100%;font-family:"EB Garamond",serif;font-size:18px;color:var(--ink);background:var(--ivory);border:1px solid var(--rule);border-radius:10px;padding:11px 12px;-webkit-appearance:none;appearance:none;height:48px}
+  .field input:focus{outline:none;border-color:var(--navy)}
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .money{position:relative}.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}.money input{padding-left:26px}
+  .seg{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--ivory)}
+  .seg button{flex:1 1 0;min-width:0;font-family:"EB Garamond",serif;font-size:16px;background:none;border:0;border-radius:999px;padding:9px 4px;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .seg button.on{background:var(--navy);color:var(--ivory)}
+  .hint{font-size:14px;color:var(--muted);font-style:italic;margin-top:5px}
+  .sugg{border:1px solid var(--rule);border-radius:10px;margin-top:6px;background:var(--paper);overflow:hidden}
+  .sugg:empty{display:none}
+  .sugg button{display:block;width:100%;text-align:left;font:inherit;font-size:17px;background:none;border:0;border-bottom:1px solid var(--rule);padding:10px 12px;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+  .sugg button:last-child{border-bottom:0}
+  .sugg small{display:block;color:var(--muted);font-size:14.5px}
+  .sugg .none{padding:10px 12px;color:var(--muted);font-style:italic;font-size:15px}
+  .picked{font-size:14.5px;color:var(--green);margin-top:5px;font-style:italic}
+  .err{color:var(--burgundy);font-size:15px;min-height:20px;margin:12px 0 4px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--navy);color:var(--ivory);padding:11px 18px;border-radius:999px;font-size:15.5px;transition:all .3s;z-index:20;max-width:calc(100% - 40px);text-align:center;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .source{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:2px}
 </style>
 </head>
 <body>
@@ -93,49 +138,181 @@
       <text x="40.5" y="44" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="14" fill="#B59A64">c</text>
     </svg>
     <h1>Fore<em>-</em>cast</h1>
-    <div class="label sub" id="trip">St. George · Rain check</div>
+    <div class="label sub" id="trip">Rain check for your tee time</div>
     <div class="rule"></div>
   </header>
-  <p class="status" id="status">Checking the skies…</p>
+  <p class="status" id="status"></p>
   <main id="cards"></main>
-  <footer>
+  <div class="btns" id="btns"></div>
+  <footer id="footer">
     <span class="label">Recommendations only</span>
-    Nothing is ever canceled for you. Rain chance and amount per hour from Open-Meteo at each course's GPS point; the call weighs the green fee against the chance of a wash-out. Striped columns are the hour before the tee time.
+    Nothing is ever canceled for you. Rain chance and amount per hour from Open-Meteo at each course's GPS point; the call weighs the green fee against the chance of a wash-out. Striped columns are the hour before the tee time. Your tee times stay on this device.
   </footer>
 </div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="grab"></div>
+  <div class="sheet-head"><h3 id="sheet-title">Add a tee time</h3><button class="x" type="button" id="close" aria-label="Close">&times;</button></div>
+  <form id="form" novalidate>
+    <div class="field">
+      <label class="label" for="f-course">Course</label>
+      <input id="f-course" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Search golf courses" enterkeyhint="search">
+      <div class="sugg" id="sugg"></div>
+      <div class="picked" id="picked"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label class="label" for="f-date">Date</label><input id="f-date" type="date"></div>
+      <div class="field"><label class="label" for="f-time">Tee time</label><input id="f-time" type="time" step="300"></div>
+    </div>
+    <div class="field"><span class="label">Holes</span>
+      <div class="seg" data-name="h"><button type="button" data-v="9">Nine</button><button type="button" data-v="18">Eighteen</button></div></div>
+    <div class="field"><label class="label" for="f-price">Price per person</label>
+      <div class="money"><span>$</span><input id="f-price" type="number" inputmode="decimal" min="0" step="1" placeholder="65"></div></div>
+    <div class="field"><span class="label">Free cancel up to</span>
+      <div class="seg" data-name="w"><button type="button" data-v="24">24 hours</button><button type="button" data-v="48">48 hours</button><button type="button" data-v="72">72 hours</button></div>
+      <div class="hint">How long before the tee time the course lets you cancel.</div></div>
+    <div class="field"><span class="label">Payment</span>
+      <div class="seg" data-name="pp"><button type="button" data-v="0">Pay at course</button><button type="button" data-v="1">Prepaid</button></div></div>
+    <div class="field"><label class="label" for="f-phone">Pro shop phone <i style="text-transform:none;letter-spacing:0">(optional)</i></label>
+      <input id="f-phone" type="tel" inputmode="tel" placeholder="805-555-0100"></div>
+    <p class="err" id="ferr"></p>
+    <button class="btn" type="submit" id="submit">Add tee time</button>
+  </form>
+</section>
+<div class="toast" id="toast"></div>
+
 <script>
 (() => {
-  const TZ = "America/Denver";
+  const HOUR = 3600e3, REFRESH_MS = 15 * 60e3;
+  const KEY_ROUNDS = "fc-rounds-v1", KEY_TRIP = "fc-trip-key", KEY_CACHE = "fc-cache-v2";
   const WET = new Set([51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,97,99]);
   const LABEL = {0:"clear",1:"mostly clear",2:"partly cloudy",3:"cloudy",45:"fog",48:"fog",51:"light drizzle",53:"drizzle",55:"drizzle",56:"light drizzle",57:"drizzle",61:"light rain",63:"rain",65:"heavy rain",66:"light rain",67:"heavy rain",71:"light snow",73:"snow",75:"heavy snow",77:"snow",80:"light showers",81:"showers",82:"heavy showers",85:"light snow",86:"heavy snow",95:"thunderstorm",96:"thunderstorm",97:"thunderstorm",99:"thunderstorm"};
-  const HOUR = 3600e3, REFRESH_MS = 15*60e3;
-  let cfg = null, cache = null, lastFetch = 0, zoneLabel = "Utah time";
+  const $ = id => document.getElementById(id);
+  const US = {Alabama:"AL",Alaska:"AK",Arizona:"AZ",Arkansas:"AR",California:"CA",Colorado:"CO",Connecticut:"CT",Delaware:"DE",Florida:"FL",Georgia:"GA",Hawaii:"HI",Idaho:"ID",Illinois:"IL",Indiana:"IN",Iowa:"IA",Kansas:"KS",Kentucky:"KY",Louisiana:"LA",Maine:"ME",Maryland:"MD",Massachusetts:"MA",Michigan:"MI",Minnesota:"MN",Mississippi:"MS",Missouri:"MO",Montana:"MT",Nebraska:"NE",Nevada:"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND",Ohio:"OH",Oklahoma:"OK",Oregon:"OR",Pennsylvania:"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD",Tennessee:"TN",Texas:"TX",Utah:"UT",Vermont:"VT",Virginia:"VA",Washington:"WA","West Virginia":"WV",Wisconsin:"WI",Wyoming:"WY"};
+  let trip = [], tripMode = false, rounds = [], cache = null, lastFetch = 0, editing = null, sel = null;
 
-  const fmt = (d, o) => new Intl.DateTimeFormat("en-US", Object.assign({timeZone: TZ}, o)).format(d);
-  const fmtWhen = d => fmt(d, {weekday:"short", month:"short", day:"numeric"}) + ", " + fmt(d, {hour:"numeric", minute:"2-digit"});
-  const fmtTime = d => fmt(d, {hour:"numeric", minute:"2-digit"});
-  const hourLbl = d => { const h = fmt(d, {hour:"numeric", minute:"2-digit"}); const [t, ap] = h.split(" "); return t.replace(":00","") + ap[0].toLowerCase(); };
-  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  // ---------- helpers ----------
+  const fmt = (d, tz, o) => new Intl.DateTimeFormat("en-US", Object.assign(tz ? {timeZone: tz} : {}, o)).format(d);
+  const fmtWhen = (d, tz) => fmt(d, tz, {weekday:"short", month:"short", day:"numeric"}) + ", " + fmt(d, tz, {hour:"numeric", minute:"2-digit"});
+  const hourLbl = (d, tz) => { const [t, ap] = fmt(d, tz, {hour:"numeric", minute:"2-digit"}).split(/\s/); return t.replace(":00","") + (ap || "")[0].toLowerCase(); };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const money = n => "$" + Math.round(n);
   const isWet = (code, p) => p >= 0.01 || (code != null && WET.has(code) && p > 0);
-  const offsetStr = s => { const sign = s < 0 ? "-" : "+"; s = Math.abs(s); return sign + String(Math.floor(s/3600)).padStart(2,"0") + ":" + String(Math.floor(s%3600/60)).padStart(2,"0"); };
+  const uid = () => Math.random().toString(36).slice(2, 8);
+  const b64uEnc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  const b64uDec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0)));
+  function tzOffset(epoch, tz) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: tz, hourCycle: "h23", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"}).formatToParts(new Date(epoch)).map(x => [x.type, x.value]));
+    return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - epoch;
+  }
+  function zonedToEpoch(local, tz) {
+    const guess = Date.parse(local + ":00Z");
+    let e = guess - tzOffset(guess, tz);
+    return guess - tzOffset(e, tz);
+  }
+  function tzName(tz, epoch) {
+    try { const n = new Intl.DateTimeFormat("en-US", {timeZone: tz, timeZoneName: "longGeneric"}).formatToParts(new Date(epoch)).find(x => x.type === "timeZoneName").value; return n.replace(/ Time$/, " time"); }
+    catch (_) { return tz; }
+  }
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 3200); }
 
-  // ---- Forecast parsing (mirrors raincheck.py: HRRR when it has precipitation, else best match) ----
+  // ---------- thresholds: scaled from price and cancel window like the hand-set St. George ones ----------
+  function scaleThresholds(fee, w) {
+    const extra = Math.max(0, (w - 24) / 24);
+    const base = fee == null ? 0.5 : fee < 50 ? 0.6 : fee < 100 ? 0.45 : 0.4;
+    const cp = Math.max(0.3, +(base - 0.05 * extra).toFixed(2));
+    const f = w >= 72 ? 0.3 : w >= 48 ? 0.4 : 0.55;
+    const cev = fee == null ? null : Math.max(10, Math.round(fee * f));
+    return {cancel_ev_usd: cev, watch_ev_usd: cev == null ? null : Math.max(5, Math.round(cev * 0.42)), cancel_p: cp, watch_p: +(cp * 0.55).toFixed(2)};
+  }
+
+  // ---------- normalize ----------
+  function fromRound(r) {
+    const tee = zonedToEpoch(`${r.d}T${r.t}`, r.tz), w = +r.w || 24, fee = r.f === "" || r.f == null ? null : +r.f;
+    return {id: r.id, mine: true, raw: r, name: r.n, city: r.c, lat: r.la, lon: r.lo, tz: r.tz, tzLabel: tzName(r.tz, tee),
+      tee, dur: r.h == 18 ? 4.5 : 2, fee, details: (r.h == 18 ? "Eighteen" : "Nine") + " holes",
+      feeLabel: fee == null ? "" : `$${fee % 1 ? fee.toFixed(2) : fee} per person · ${+r.pp ? "prepaid" : "pay at course"}`,
+      deadline: tee - w * HOUR, cancelHow: +r.pp ? `Prepaid. Cancel at least ${w} hours ahead.` : `Free cancel up to ${w} hours ahead.`,
+      phone: r.ph || "", link: null, thresholds: scaleThresholds(fee, w)};
+  }
+  function fromTrip(b, cfg) {
+    const tee = Date.parse(b.tee_time);
+    return {id: "trip-" + b.id, mine: false, name: b.name, city: b.city, lat: b.latitude, lon: b.longitude, tz: cfg.timezone, tzLabel: cfg.zone_label || tzName(cfg.timezone, tee),
+      tee, dur: b.duration_hours || 2, fee: b.fee_usd, details: b.details, feeLabel: b.fee_label, deadline: Date.parse(b.cancel_deadline),
+      cancelHow: b.cancel_how, phone: b.cancel_phone, link: b.cancel_link, thresholds: b.thresholds};
+  }
+  const loadRounds = () => { try { rounds = JSON.parse(localStorage.getItem(KEY_ROUNDS) || "[]"); } catch (_) { rounds = []; } };
+  const saveRounds = () => localStorage.setItem(KEY_ROUNDS, JSON.stringify(rounds));
+  const allBookings = () => trip.concat(rounds.map(fromRound)).sort((a, b) => a.tee - b.tee);
+
+  // ---------- Jon's trip: AES-GCM ciphertext, key only in his link ----------
+  async function loadTrip() {
+    const m = location.hash.match(/(?:^#|&)k=([\w-]{16,})/);
+    if (m) localStorage.setItem(KEY_TRIP, m[1]);
+    const k = localStorage.getItem(KEY_TRIP);
+    if (!k) return;
+    try {
+      const buf = Uint8Array.from(atob((await (await fetch("trip.enc", {cache: "no-store"})).text()).trim()), c => c.charCodeAt(0));
+      const key = await crypto.subtle.importKey("raw", Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0)), "AES-GCM", false, ["decrypt"]);
+      const cfg = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12)}, key, buf.slice(12))));
+      trip = cfg.bookings.map(b => fromTrip(b, cfg)); tripMode = true;
+    } catch (e) { trip = []; tripMode = false; }
+  }
+
+  // ---------- share links ----------
+  const packRound = r => ({id: r.id, n: r.n, c: r.c, la: +(+r.la).toFixed(5), lo: +(+r.lo).toFixed(5), tz: r.tz, d: r.d, t: r.t, h: +r.h, f: r.f, w: +r.w, pp: +r.pp, ph: r.ph || undefined});
+  const shareLink = list => location.origin + location.pathname + "#r=" + b64uEnc(JSON.stringify(list.map(packRound)));
+  async function share(list) {
+    const url = shareLink(list);
+    const text = list.length === 1 ? `Rain check for ${list[0].n}` : `Rain check for my ${list.length} tee times`;
+    if (navigator.share) { try { await navigator.share({title: "Fore-cast", text, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(url); toast("Link copied. Paste it to a friend."); }
+    catch (_) { window.prompt("Copy this link:", url); }
+  }
+  function importFromHash() {
+    const m = location.hash.match(/(?:^#|&)r=([\w-]+)/);
+    if (!m) return;
+    try {
+      const list = JSON.parse(b64uDec(m[1]));
+      let n = 0;
+      for (const r of list) {
+        if (!r || !r.n || r.la == null || r.lo == null || !r.tz || !r.d || !r.t) continue;
+        const clean = {id: String(r.id || uid()).slice(0, 12), n: String(r.n).slice(0, 80), c: String(r.c || "").slice(0, 80), la: +r.la, lo: +r.lo, tz: String(r.tz), d: String(r.d).slice(0, 10), t: String(r.t).slice(0, 5), h: +r.h === 18 ? 18 : 9, f: r.f == null || r.f === "" ? null : +r.f, w: [24, 48, 72].includes(+r.w) ? +r.w : 24, pp: +r.pp ? 1 : 0, ph: String(r.ph || "").slice(0, 20)};
+        try { zonedToEpoch(`${clean.d}T${clean.t}`, clean.tz); } catch (_) { continue; }
+        const i = rounds.findIndex(x => x.id === clean.id);
+        if (i >= 0) rounds[i] = clean; else rounds.push(clean);
+        n++;
+      }
+      saveRounds();
+      if (n) setTimeout(() => toast(`Added ${n} tee time${n > 1 ? "s" : ""} from a shared link.`), 300);
+    } catch (_) { setTimeout(() => toast("That share link couldn't be read."), 300); }
+    const rest = location.hash.replace(/(^#|&)r=[\w-]+/, "").replace(/^#&?/, "");
+    history.replaceState(null, "", location.pathname + location.search + (rest ? "#" + rest : ""));
+  }
+  function prunePlayed() {
+    const now = Date.now(), before = rounds.length;
+    rounds = rounds.filter(r => { const b = fromRound(r); return now < b.tee + b.dur * HOUR + 24 * HOUR; });
+    if (rounds.length !== before) saveRounds();
+  }
+
+  // ---------- forecast ----------
   function parseSlices(loc) {
-    const h = loc.hourly || {}, off = offsetStr(loc.utc_offset_seconds || 0), out = [];
+    const h = loc.hourly || {}, out = [];
     (h.time || []).forEach((t, i) => {
       const hr = h.precipitation_gfs_hrrr && h.precipitation_gfs_hrrr[i] != null;
       const sfx = hr ? "_gfs_hrrr" : "_best_match";
       const pick = stem => { const col = h[stem + sfx] || h[stem]; return col ? col[i] : null; };
       const p = pick("precipitation"), prob = pick("precipitation_probability"), code = pick("weathercode");
       if (p == null && prob == null && code == null) return;
-      out.push({start: Date.parse(t + ":00" + off), p: +(p || 0), prob: prob == null ? null : +prob, code: code == null ? null : +code, src: hr ? "hrrr" : "best"});
+      out.push({start: Date.parse(t + ":00Z"), p: +(p || 0), prob: prob == null ? null : +prob, code: code == null ? null : +code, src: hr ? "hrrr" : "best"});
     });
     return out;
   }
   const overlapping = (sl, a, b) => sl.filter(s => s.start < b && s.start + HOUR > a);
+  const locKey = b => (+b.lat).toFixed(4) + "," + (+b.lon).toFixed(4);
 
-  // ---- Scoring (ported from raincheck.py score_round) ----
+  // ---------- scoring (port of raincheck.py score_round) ----------
   function penalty(total, maxH, anyWet) {
     if (total >= 0.25 || maxH >= 0.15) return 1.0;
     if (total >= 0.10 || maxH >= 0.08) return 0.8;
@@ -145,152 +322,232 @@
   }
   function score(b, sl) {
     const maxP = Math.max(0, ...sl.map(s => s.prob ?? 0));
-    const total = sl.reduce((a, s) => a + s.p, 0);
-    const maxH = Math.max(0, ...sl.map(s => s.p));
-    const anyWet = sl.some(s => isWet(s.code, s.p));
-    let pr = (maxP / 100) * penalty(total, maxH, anyWet);
+    const total = sl.reduce((a, s) => a + s.p, 0), maxH = Math.max(0, ...sl.map(s => s.p));
+    let pr = (maxP / 100) * penalty(total, maxH, sl.some(s => isWet(s.code, s.p)));
     if (total >= 0.05) pr = Math.max(pr, 0.5); else if (total >= 0.02) pr = Math.max(pr, 0.3);
     pr = Math.min(1, pr);
     const t = b.thresholds || {}, hassle = 20;
-    const cEV = t.cancel_ev_usd ?? hassle, wEV = t.watch_ev_usd ?? hassle/2;
-    const ev = b.fee_usd != null ? Math.round(b.fee_usd * pr * 100) / 100 : null;
+    const cEV = t.cancel_ev_usd ?? hassle, wEV = t.watch_ev_usd ?? hassle / 2;
+    const ev = b.fee != null ? Math.round(b.fee * pr * 100) / 100 : null;
     let cancel = pr >= (t.cancel_p ?? 0.5), watch = pr >= (t.watch_p ?? 0.25);
     if (ev != null) { cancel = cancel || ev >= cEV; watch = watch || ev >= wEV; }
     const verdict = cancel ? "cancel" : watch ? "watch" : "keep";
     const pct = Math.round(pr * 100) + "% wash-out risk";
     let reason;
-    if (ev == null) reason = pct + ".";
+    if (ev == null) reason = `${pct}. No price entered, so this is the forecast alone.`;
     else if (verdict === "keep") reason = `${pct}, about ${money(ev)} at stake. Cancel line is ${money(cEV)}.`;
-    else if (verdict === "watch") reason = `${pct}, about ${money(ev)} at stake. Past the ${money(wEV)} watch line; cancel line is ${money(cEV)}.`;
-    else reason = `${pct}, about ${money(ev)} at stake. At or past the ${money(cEV)} cancel line.`;
-    return {verdict, reason, maxP, total};
+    else if (verdict === "watch") reason = ev >= wEV ? `${pct}, about ${money(ev)} at stake. Past the ${money(wEV)} watch line; cancel line is ${money(cEV)}.` : `${pct}, past the ${Math.round((t.watch_p ?? 0.25) * 100)}% watch line. About ${money(ev)} at stake.`;
+    else reason = ev >= cEV ? `${pct}, about ${money(ev)} at stake. At or past the ${money(cEV)} cancel line.` : `${pct}, past the ${Math.round((t.cancel_p ?? 0.5) * 100)}% cancel line. About ${money(ev)} at stake.`;
+    return {verdict, reason};
   }
-  function summarize(sl, a, b, after) {
-    const wet = sl.filter(s => isWet(s.code, s.p));
+  function summarize(sl, a, e, after, tz) {
+    const wet = sl.filter(s => isWet(s.code, s.p)), H = x => hourLbl(new Date(x), tz);
     let txt;
     if (!wet.length) {
       const maxP = Math.max(0, ...sl.map(s => s.prob ?? 0));
-      const cloudy = sl.some(s => [2,3,45,48].includes(s.code));
-      txt = maxP >= 40 ? "No rain in the hourly forecast, showers possible." : cloudy ? "Cloudy, no rain in the forecast." : "Dry the whole round.";
+      txt = maxP >= 40 ? "No rain in the hourly forecast, showers possible." : sl.some(s => [2,3,45,48].includes(s.code)) ? "Cloudy, no rain in the forecast." : "Dry the whole round.";
     } else {
       const labels = wet.map(s => LABEL[s.code] || "rain");
       const kind = labels.every(x => x.includes("drizzle")) ? "Drizzle" : labels.some(x => x.includes("snow")) ? "Snow" : "Rain";
-      const covered = wet.reduce((acc, s) => acc + Math.min(s.start + HOUR, b) - Math.max(s.start, a), 0);
-      const first = wet[0].start, last = wet[wet.length-1].start + HOUR;
-      if (covered / (b - a) >= 0.8) txt = `${kind} likely the whole round.`;
+      const covered = wet.reduce((acc, s) => acc + Math.min(s.start + HOUR, e) - Math.max(s.start, a), 0);
+      const first = wet[0].start, last = wet[wet.length - 1].start + HOUR;
+      if (covered / (e - a) >= 0.8) txt = `${kind} likely the whole round.`;
       else {
-        const before = sl.some(s => s.start + HOUR <= first && !isWet(s.code, s.p));
-        const aft = sl.some(s => s.start >= last && !isWet(s.code, s.p));
-        const span = `${hourLbl(new Date(first))}–${hourLbl(new Date(last))}`;
-        if (before && aft) txt = `Dry at first, ${kind.toLowerCase()} ${span}, dry by ${hourLbl(new Date(last))}.`;
-        else if (before) txt = `Dry until ${hourLbl(new Date(first))}, ${kind.toLowerCase()} after.`;
-        else if (aft) txt = `${kind} ${span}, dry by ${hourLbl(new Date(last))}.`;
-        else txt = `${kind} ${span}.`;
+        const before = sl.some(s => s.start + HOUR <= first && !isWet(s.code, s.p)), aft = sl.some(s => s.start >= last && !isWet(s.code, s.p));
+        const span = `${H(first)}–${H(last)}`;
+        txt = before && aft ? `Dry at first, ${kind.toLowerCase()} ${span}, dry by ${H(last)}.` : before ? `Dry until ${H(first)}, ${kind.toLowerCase()} after.` : aft ? `${kind} ${span}, dry by ${H(last)}.` : `${kind} ${span}.`;
       }
     }
     const later = after.filter(s => isWet(s.code, s.p));
-    if (later.length) txt = txt.replace(/\.$/, "") + `. ${(LABEL[later[0].code] || "rain").replace(/^./, c => c.toUpperCase())} around ${hourLbl(new Date(later[0].start))}, just after.`;
+    if (later.length) txt = txt.replace(/\.$/, "") + `. ${(LABEL[later[0].code] || "rain").replace(/^./, c => c.toUpperCase())} around ${H(later[0].start)}, just after.`;
     return txt;
   }
   const amt = p => p <= 0 ? "dry" : p < 0.01 ? "trace" : p.toFixed(2) + "\u2033";
 
-  // ---- Rendering ----
-  function countdown(ms) {
-    const m = Math.floor(ms / 60e3), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60;
-    return d ? `${d}d ${h}h ${mm}m` : h ? `${h}h ${mm}m` : `${mm}m`;
-  }
+  // ---------- render ----------
+  function countdown(ms) { const m = Math.floor(ms / 60e3), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60; return d ? `${d}d ${h}h ${mm}m` : h ? `${h}h ${mm}m` : `${mm}m`; }
   function cancelBlock(b, now) {
-    const dl = Date.parse(b.cancel_deadline), left = dl - now;
-    const phone = b.cancel_phone ? `<a href="tel:${esc(b.cancel_phone.replace(/\D/g,""))}">${esc(b.cancel_phone)}</a>` : "";
-    const link = b.cancel_link ? ` · <a href="${esc(b.cancel_link)}" target="_blank" rel="noopener">Open booking site</a>` : "";
-    if (left <= 0) return `<div class="cancel"><div class="left"><div class="label">Cancel by</div><div class="dl">${fmtWhen(new Date(dl))} ${zoneLabel}</div><div class="how">Window has closed. To change anything, call ${phone}.</div></div><div class="count closed">Cancel window closed</div></div>`;
-    return `<div class="cancel"><div class="left"><div class="label">Cancel by</div><div class="dl">${fmtWhen(new Date(dl))} ${zoneLabel}</div><div class="how">${esc(b.cancel_how)} ${phone ? "Pro shop " + phone + "." : ""}${link}</div></div><div class="count${left < 6*HOUR ? " soon" : ""}" data-deadline="${dl}">${countdown(left)} left</div></div>`;
+    const left = b.deadline - now;
+    const phone = b.phone ? `<a href="tel:${esc(b.phone.replace(/[^\d+]/g, ""))}">${esc(b.phone)}</a>` : "";
+    const link = b.link ? ` · <a href="${esc(b.link)}" target="_blank" rel="noopener">Open booking site</a>` : "";
+    const dl = `<div class="label">Cancel by</div><div class="dl">${fmtWhen(new Date(b.deadline), b.tz)} ${esc(b.tzLabel)}</div>`;
+    if (left <= 0) return `<div class="cancel"><div class="left">${dl}<div class="how">The free-cancel window has closed.${phone ? " To change anything, call " + phone + "." : ""}</div></div><div class="count closed">Cancel window closed</div></div>`;
+    return `<div class="cancel"><div class="left">${dl}<div class="how">${esc(b.cancelHow)}${phone ? " Pro shop " + phone + "." : ""}${link}</div></div><div class="count${left < 6 * HOUR ? " soon" : ""}" data-deadline="${b.deadline}">${countdown(left)} left</div></div>`;
   }
   function card(b, slices, now) {
-    const tee = Date.parse(b.tee_time), a = tee - HOUR, e = tee + (b.duration_hours || 2) * HOUR;
-    const past = now >= tee + (b.duration_hours || 2) * HOUR;
-    const head = (call, reason) => `
+    const tee = b.tee, a = tee - HOUR, e = tee + b.dur * HOUR, T = new Date(tee);
+    const actions = b.mine ? `<div class="actions"><button data-act="share" data-id="${esc(b.id)}">Share</button><button data-act="edit" data-id="${esc(b.id)}">Edit</button><button class="del" data-act="del" data-id="${esc(b.id)}">Remove</button></div>` : "";
+    const head = call => `
       <div class="top"><div>
         <div class="label">${esc(b.city)}</div>
         <h2>${esc(b.name)}</h2>
-        <div class="when"><b>${fmt(new Date(tee), {weekday:"long", month:"short", day:"numeric"})} · ${fmtTime(new Date(tee))}</b> <span class="meta">${zoneLabel}</span></div>
-        <div class="meta">${esc(b.fee_label || (b.fee_usd != null ? money(b.fee_usd) : ""))}${b.details ? " · " + esc(b.details) : ""}</div>
-      </div>${call}</div>${reason}`;
-    if (past) return `<article class="card past">${head('<div class="call na">Played</div>', "")}</article>`;
+        <div class="when"><b>${fmt(T, b.tz, {weekday:"long", month:"short", day:"numeric"})} · ${fmt(T, b.tz, {hour:"numeric", minute:"2-digit"})}</b> <span class="meta">${esc(b.tzLabel)}</span></div>
+        <div class="meta">${esc(b.feeLabel)}${b.details ? (b.feeLabel ? " · " : "") + esc(b.details) : ""}</div>
+      </div>${call}</div>`;
     const sl = slices ? overlapping(slices, a, e) : [];
     if (!sl.length) {
       const opens = new Date(tee - 15 * 24 * HOUR);
-      const msg = slices === undefined ? "Forecast couldn't load. Pull down or tap refresh to try again." : `Too far out for an hourly forecast. It should appear around ${fmt(opens, {weekday:"short", month:"short", day:"numeric"})}.`;
-      return `<article class="card">${head('<div class="call na">Pending</div>', "")}<div class="empty">${msg}</div>${cancelBlock(b, now)}</article>`;
+      const msg = slices === undefined ? "Forecast couldn't load. Tap Refresh to try again." : `Too far out for an hourly forecast. It should appear around ${fmt(opens, b.tz, {weekday:"short", month:"short", day:"numeric"})}.`;
+      return `<article class="card">${head('<div class="call na">Pending</div>')}<div class="empty">${msg}</div>${cancelBlock(b, now)}${actions}</article>`;
     }
     const s = score(b, sl);
     const after = slices.filter(x => x.start >= e && x.start < e + 1.5 * HOUR);
     const cols = sl.map(x => {
-      const wet = isWet(x.code, x.p), cls = ["col"];
-      if (wet) cls.push("wet");
+      const cls = ["col"];
+      if (isWet(x.code, x.p)) cls.push("wet");
       if (x.start + HOUR <= tee) cls.push("buffer");
       if (x.start <= tee && tee < x.start + HOUR) cls.push("tee");
       const prob = x.prob ?? 0;
-      return `<div class="${cls.join(" ")}" title="${esc(LABEL[x.code] || "")}"><div class="pct">${x.prob == null ? "–" : prob + "%"}</div><div class="bar"><div class="fill" style="height:${Math.max(prob, 2)}%"></div></div><div class="hr">${hourLbl(new Date(x.start))}</div><div class="amt">${amt(x.p)}</div></div>`;
+      return `<div class="${cls.join(" ")}" title="${esc(LABEL[x.code] || "")}"><div class="pct">${x.prob == null ? "–" : prob + "%"}</div><div class="bar"><div class="fill" style="height:${Math.max(prob, 2)}%"></div></div><div class="hr">${hourLbl(new Date(x.start), b.tz)}</div><div class="amt">${amt(x.p)}</div></div>`;
     }).join("");
-    const callTxt = {keep: "Keep", watch: "Watch", cancel: "Cancel"}[s.verdict];
-    const hrrr = sl.some(x => x.src === "hrrr");
-    return `<article class="card">${head(`<div class="call ${s.verdict}">${callTxt}</div>`, `<p class="reason">${esc(s.reason)}</p>`)}
+    return `<article class="card">${head(`<div class="call ${s.verdict}">${{keep:"Keep", watch:"Watch", cancel:"Cancel"}[s.verdict]}</div>`)}<p class="reason">${esc(s.reason)}</p>
       <div class="chart" role="img" aria-label="Hourly rain chance during the round">${cols}</div>
-      <div class="legend"><span>Chance of rain · inches per hour</span><span>${hrrr ? "HRRR 3 km" : "Best-match model"}</span></div>
-      <p class="summary">${esc(summarize(sl, a, e, after))}</p>
-      ${cancelBlock(b, now)}</article>`;
+      <div class="legend"><span>Chance of rain · inches per hour</span><span>${sl.some(x => x.src === "hrrr") ? "HRRR 3 km" : "Best-match model"}</span></div>
+      <p class="summary">${esc(summarize(sl, a, e, after, b.tz))}</p>
+      ${cancelBlock(b, now)}${actions}</article>`;
   }
-  function render(data, fetchedAt, stale) {
-    const now = Date.now();
-    const bookings = cfg.bookings.slice().sort((x, y) => Date.parse(x.tee_time) - Date.parse(y.tee_time));
-    const byId = {};
-    if (data) data.forEach((loc, i) => { byId[cfg.bookings[i].id] = parseSlices(loc); });
-    document.getElementById("cards").innerHTML = bookings.map(b => card(b, data ? byId[b.id] : undefined, now)).join("");
-    const st = document.getElementById("status");
-    st.innerHTML = fetchedAt ? `${stale ? "Offline · showing forecast from" : "Updated"} ${fmtWhen(new Date(fetchedAt))} ${zoneLabel}<button id="refresh">Refresh</button>` : `Forecast unavailable<button id="refresh">Try again</button>`;
-    document.getElementById("refresh").onclick = () => load(true);
+  function render() {
+    const now = Date.now(), list = allBookings();
+    const upcoming = list.filter(b => now < b.tee + b.dur * HOUR), played = list.filter(b => now >= b.tee + b.dur * HOUR);
+    const bySlices = {};
+    if (cache && cache.data) cache.data.forEach((loc, i) => { bySlices[cache.locs[i]] = parseSlices(loc); });
+    $("trip").textContent = tripMode ? "St. George · Rain check" : "Rain check for your tee time";
+    let html = upcoming.map(b => card(b, cache ? (bySlices[locKey(b)] || (cache.locs.includes(locKey(b)) ? [] : undefined)) : undefined, now)).join("");
+    if (!upcoming.length) html = `<article class="card welcome"><div class="label">Welcome</div><h2>Will it rain on your round?</h2>
+      <p>Add your course and tee time. Fore-cast checks the hour-by-hour rain forecast at the course and tells you whether to keep it, watch it, or cancel before the deadline.</p>
+      <ul class="steps"><li>Search your course</li><li>Pick the date and tee time</li><li>Check back any time, it updates itself</li></ul>
+      <button class="btn" data-act="add">Add your first tee time</button></article>`;
+    if (played.length) html += `<div class="playedwrap"><div class="label" style="margin:0 4px 4px">Played</div>${played.map(b => `<div class="played"><b>${esc(b.name)}</b><span>${fmt(new Date(b.tee), b.tz, {weekday:"short", month:"short", day:"numeric"})}</span></div>`).join("")}</div>`;
+    $("cards").innerHTML = html;
+    $("btns").innerHTML = upcoming.length ? `<button class="btn" data-act="add">Add a tee time</button>${rounds.length > 1 ? '<button class="btn ghost" data-act="shareall">Share my tee times</button>' : ""}` : "";
+    const st = $("status");
+    if (!upcoming.length) st.innerHTML = "";
+    else if (cache && cache.at) st.innerHTML = `${cache.stale ? "Offline · forecast from" : "Updated"} ${fmt(new Date(cache.at), null, {weekday:"short", hour:"numeric", minute:"2-digit", timeZoneName:"short"})}<button class="linkbtn" style="padding-left:10px" data-act="refresh">Refresh</button>`;
+    else st.innerHTML = cache === null ? "Checking the skies…" : `Forecast unavailable<button class="linkbtn" style="padding-left:10px" data-act="refresh">Try again</button>`;
+    $("footer").querySelector(".forget")?.remove();
+    if (tripMode) $("footer").insertAdjacentHTML("beforeend", `<div class="forget"><button class="linkbtn" data-act="forget">Hide my trip on this device</button></div>`);
   }
   async function load(force) {
-    if (!cfg) {
-      cfg = await (await fetch("bookings.json", {cache: "no-store"})).json();
-      zoneLabel = cfg.zone_label || zoneLabel;
-      try { cache = JSON.parse(localStorage.getItem("forecast-cache") || "null"); } catch (_) {}
-      if (cache && cache.key === key()) render(cache.data, cache.at, true);
-    }
-    if (!force && Date.now() - lastFetch < 5 * 60e3) return;
-    document.getElementById("status").firstChild.textContent = "Checking the skies…";
-    const B = cfg.bookings;
+    if (!force && Date.now() - lastFetch < 5 * 60e3) return render();
+    const list = allBookings().filter(b => Date.now() < b.tee + b.dur * HOUR);
+    const locs = [...new Set(list.map(locKey))];
+    if (!locs.length) { render(); return; }
+    if (cache && cache.locs && locs.every(l => cache.locs.includes(l))) render();
+    else { cache = null; render(); }
     const url = "https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
-      latitude: B.map(b => b.latitude).join(","), longitude: B.map(b => b.longitude).join(","),
-      timezone: TZ, models: "best_match,gfs_hrrr", hourly: "precipitation_probability,precipitation,weathercode",
-      forecast_days: "16", precipitation_unit: "inch"
-    });
+      latitude: locs.map(l => l.split(",")[0]).join(","), longitude: locs.map(l => l.split(",")[1]).join(","),
+      timezone: "GMT", models: "best_match,gfs_hrrr", hourly: "precipitation_probability,precipitation,weathercode", forecast_days: "16", precipitation_unit: "inch"});
     try {
       const r = await fetch(url);
       if (!r.ok) throw new Error(r.status);
       let data = await r.json();
       if (!Array.isArray(data)) data = [data];
       lastFetch = Date.now();
-      cache = {key: key(), at: lastFetch, data};
-      try { localStorage.setItem("forecast-cache", JSON.stringify(cache)); } catch (_) {}
-      render(data, lastFetch, false);
-    } catch (err) {
-      if (cache && cache.key === key()) render(cache.data, cache.at, true); else render(null, null, true);
+      cache = {at: lastFetch, locs, data};
+      try { localStorage.setItem(KEY_CACHE, JSON.stringify(cache)); } catch (_) {}
+    } catch (_) {
+      let old = null; try { old = JSON.parse(localStorage.getItem(KEY_CACHE) || "null"); } catch (e) {}
+      cache = old && locs.every(l => old.locs.includes(l)) ? Object.assign(old, {stale: true}) : {at: 0, locs: [], data: null};
     }
+    render();
   }
-  const key = () => cfg.bookings.map(b => b.id + b.latitude + b.longitude).join("|");
+
+  // ---------- add / edit sheet ----------
+  const form = $("form");
+  function setSeg(name, v) { form.querySelectorAll(`.seg[data-name="${name}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v == v)); }
+  const segVal = name => form.querySelector(`.seg[data-name="${name}"] button.on`)?.dataset.v;
+  form.querySelectorAll(".seg").forEach(s => s.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSeg(s.dataset.name, b.dataset.v); }));
+  function openSheet(r) {
+    editing = r ? r.id : null;
+    $("sheet-title").textContent = r ? "Edit tee time" : "Add a tee time";
+    $("submit").textContent = r ? "Save changes" : "Add tee time";
+    sel = r ? {name: r.n, city: r.c, lat: r.la, lon: r.lo, tz: r.tz} : null;
+    $("f-course").value = r ? r.n : ""; $("picked").textContent = r ? [r.c, tzName(r.tz, Date.now())].filter(Boolean).join(" · ") : ""; $("sugg").innerHTML = "";
+    const tmr = new Date(Date.now() + 24 * HOUR);
+    $("f-date").value = r ? r.d : `${tmr.getFullYear()}-${String(tmr.getMonth() + 1).padStart(2, "0")}-${String(tmr.getDate()).padStart(2, "0")}`;
+    $("f-time").value = r ? r.t : "";
+    $("f-price").value = r && r.f != null ? r.f : "";
+    $("f-phone").value = r ? r.ph || "" : "";
+    setSeg("h", r ? r.h : 18); setSeg("w", r ? r.w : 24); setSeg("pp", r ? r.pp : 0);
+    $("ferr").textContent = "";
+    document.body.classList.add("sheet-open");
+    if (!r) setTimeout(() => $("f-course").focus(), 320);
+  }
+  const closeSheet = () => { document.body.classList.remove("sheet-open"); $("f-course").blur(); };
+  $("close").onclick = closeSheet; $("scrim").onclick = closeSheet;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+  let searchCtl = null, searchT = null, results = [];
+  $("f-course").addEventListener("input", () => {
+    sel = null; $("picked").textContent = "";
+    clearTimeout(searchT);
+    const q = $("f-course").value.trim();
+    if (q.length < 3) { $("sugg").innerHTML = ""; return; }
+    searchT = setTimeout(() => search(q), 280);
+  });
+  async function search(q) {
+    if (searchCtl) searchCtl.abort();
+    searchCtl = new AbortController();
+    const get = async extra => (await (await fetch("https://photon.komoot.io/api/?" + new URLSearchParams(Object.assign({q, limit: "7", lang: "en"}, extra)), {signal: searchCtl.signal})).json()).features || [];
+    try {
+      let f = await get({osm_tag: "leisure:golf_course"});
+      if (!f.length) f = await get({});
+      results = f.map(x => ({name: x.properties.name || q, city: [x.properties.city || x.properties.county, x.properties.countrycode === "US" ? (US[x.properties.state] || x.properties.state) : x.properties.state].filter(Boolean).join(", ") + (x.properties.countrycode && x.properties.countrycode !== "US" ? ` · ${x.properties.country}` : ""), lat: x.geometry.coordinates[1], lon: x.geometry.coordinates[0]}));
+      $("sugg").innerHTML = results.length ? results.map((r, i) => `<button type="button" data-i="${i}">${esc(r.name)}<small>${esc(r.city)}</small></button>`).join("") : `<div class="none">No courses found. Try the course name and city.</div>`;
+    } catch (e) { if (e.name !== "AbortError") $("sugg").innerHTML = `<div class="none">Search is unavailable right now.</div>`; }
+  }
+  async function fetchTz(lat, lon) {
+    const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=auto&forecast_days=1&hourly=precipitation`)).json();
+    return j.timezone;
+  }
+  $("sugg").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    const r = results[+b.dataset.i];
+    sel = {name: r.name, city: r.city.replace(/ · .*/, ""), lat: r.lat, lon: r.lon, tz: null};
+    $("f-course").value = r.name; $("sugg").innerHTML = ""; $("picked").textContent = r.city;
+    try { sel.tz = await fetchTz(r.lat, r.lon); if (sel && sel.name === r.name) $("picked").textContent = [r.city, tzName(sel.tz, Date.now())].filter(Boolean).join(" · "); } catch (_) {}
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = m => { $("ferr").textContent = m; };
+    if (!sel) return err("Pick your course from the search results.");
+    const d = $("f-date").value, t = $("f-time").value, f = $("f-price").value;
+    if (!d) return err("Add the date."); if (!t) return err("Add the tee time.");
+    if (f !== "" && !(+f >= 0)) return err("Price should be a number.");
+    if (!sel.tz) { try { sel.tz = await fetchTz(sel.lat, sel.lon); } catch (_) { return err("Couldn't look up the course's time zone. Try again."); } }
+    const r = {id: editing || uid(), n: sel.name, c: sel.city, la: sel.lat, lo: sel.lon, tz: sel.tz, d, t: t.slice(0, 5), h: +segVal("h"), f: f === "" ? null : +f, w: +segVal("w"), pp: +segVal("pp"), ph: $("f-phone").value.trim()};
+    const i = rounds.findIndex(x => x.id === r.id);
+    if (i >= 0) rounds[i] = r; else rounds.push(r);
+    saveRounds(); closeSheet(); toast(editing ? "Saved." : "Tee time added."); editing = null;
+    load(true);
+  });
+
+  // ---------- global actions ----------
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const act = b.dataset.act, r = rounds.find(x => x.id === b.dataset.id);
+    if (act === "add") openSheet(null);
+    else if (act === "refresh") load(true);
+    else if (act === "edit" && r) openSheet(r);
+    else if (act === "share" && r) share([r]);
+    else if (act === "shareall") share(rounds);
+    else if (act === "del" && r && confirm(`Remove ${r.n}?`)) { rounds = rounds.filter(x => x !== r); saveRounds(); render(); }
+    else if (act === "forget") { localStorage.removeItem(KEY_TRIP); location.replace(location.pathname); }
+  });
   setInterval(() => {
     const now = Date.now();
     document.querySelectorAll("[data-deadline]").forEach(el => {
       const left = +el.dataset.deadline - now;
-      if (left <= 0) { if (cache) render(cache.data, cache.at, false); return; }
+      if (left <= 0) return render();
       el.textContent = countdown(left) + " left"; el.classList.toggle("soon", left < 6 * HOUR);
     });
   }, 30e3);
   setInterval(() => load(true), REFRESH_MS);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(false); });
-  load(true);
+  window.addEventListener("hashchange", async () => { importFromHash(); await loadTrip(); load(true); });
+
+  window.Forecast = {shareLink: () => shareLink(rounds)};
+  (async () => { loadRounds(); importFromHash(); prunePlayed(); await loadTrip(); load(true); })();
 })();
 </script>
 </body>
