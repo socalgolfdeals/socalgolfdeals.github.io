@@ -1,0 +1,57 @@
+{
+  "timezone": "America/Denver",
+  "zone_label": "Utah time",
+  "bookings": [
+    {
+      "id": "sggc",
+      "name": "St. George Golf Club",
+      "city": "St. George, UT",
+      "latitude": 37.077342,
+      "longitude": -113.566027,
+      "tee_time": "2026-12-04T11:30:00-07:00",
+      "duration_hours": 2,
+      "details": "Front nine · cart",
+      "fee_usd": 37,
+      "fee_label": "$37 due at the course",
+      "cancel_deadline": "2026-12-03T11:30:00-07:00",
+      "cancel_how": "Free online on Trutee. After that, call 435-627-4404.",
+      "cancel_link": "https://trutee.app/courses/st-george-golf-club?date=2026-12-04",
+      "cancel_phone": "435-627-4404",
+      "thresholds": { "cancel_ev_usd": 22, "watch_ev_usd": 10, "cancel_p": 0.6, "watch_p": 0.3 }
+    },
+    {
+      "id": "coral",
+      "name": "Coral Canyon",
+      "city": "Washington, UT",
+      "latitude": 37.154081,
+      "longitude": -113.447822,
+      "tee_time": "2026-12-05T10:30:00-07:00",
+      "duration_hours": 4,
+      "details": "Cart included",
+      "fee_usd": 128.10,
+      "fee_label": "about $128 with tax",
+      "cancel_deadline": "2026-12-04T10:30:00-07:00",
+      "cancel_how": "Call the pro shop or use Manage reservation in the TenFore email. Inside 24 hours, the full rate is charged.",
+      "cancel_link": null,
+      "cancel_phone": "435-688-1700",
+      "thresholds": { "cancel_ev_usd": 65, "watch_ev_usd": 25, "cancel_p": 0.4, "watch_p": 0.25 }
+    },
+    {
+      "id": "sandhollow",
+      "name": "Sand Hollow Links",
+      "city": "Hurricane, UT",
+      "latitude": 37.117883,
+      "longitude": -113.418328,
+      "tee_time": "2026-12-06T09:45:00-07:00",
+      "duration_hours": 2,
+      "details": "Nine holes",
+      "fee_usd": 65,
+      "fee_label": "$65, not prepaid",
+      "cancel_deadline": "2026-12-04T09:45:00-07:00",
+      "cancel_how": "Free 48 hours ahead through Chronogolf or the pro shop.",
+      "cancel_link": "https://www.chronogolf.com/club/sand-hollow-resort",
+      "cancel_phone": "435-656-4653",
+      "thresholds": { "cancel_ev_usd": 18, "watch_ev_usd": 8, "cancel_p": 0.35, "watch_p": 0.2 }
+    }
+  ]
+}
