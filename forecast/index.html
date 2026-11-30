@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fore-cast</title>
-<meta name="description" content="Fore-cast: an hour-by-hour rain check for your tee time, with a keep, watch or cancel call.">
+<meta name="description" content="Will it rain on your round? Hour-by-hour rain for your tee time, with a keep, watch, or cancel call before your cancel deadline.">
+<link rel="canonical" href="https://socalgolfdeals.github.io/forecast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fore-cast">
+<meta property="og:title" content="Fore-cast">
+<meta property="og:description" content="Will it rain on your round? Hour-by-hour rain for your tee time, with a keep, watch, or cancel call before your cancel deadline.">
+<meta property="og:url" content="https://socalgolfdeals.github.io/forecast/">
+<meta property="og:image" content="https://socalgolfdeals.github.io/forecast/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fore-cast: hour-by-hour rain for your tee time">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fore-cast">
+<meta name="twitter:description" content="Will it rain on your round? Hour-by-hour rain for your tee time, with a keep, watch, or cancel call before your cancel deadline.">
+<meta name="twitter:image" content="https://socalgolfdeals.github.io/forecast/og.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#F6F1E6">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Fore-cast">
@@ -126,6 +141,16 @@
   .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--navy);color:var(--ivory);padding:11px 18px;border-radius:999px;font-size:15.5px;transition:all .3s;z-index:20;max-width:calc(100% - 40px);text-align:center;pointer-events:none}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .source{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+  .vbadge{font-size:13.5px;color:var(--green);margin-top:6px;font-style:italic}
+  .vbadge.muted{color:var(--muted)}
+  .vnote{font-size:14.5px;color:var(--green);font-style:italic;margin-top:6px;min-height:0}
+  .vnote.muted{color:var(--muted)}
+  .demo-tag{display:inline-block;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:3px 10px 2px;margin-bottom:10px;letter-spacing:.18em}
+  .card.demo{border-style:dashed}
+  details.paste{margin-top:10px}
+  details.paste summary{cursor:pointer;font-size:15px;color:var(--navy);text-decoration:underline;text-underline-offset:3px;list-style:none}
+  details.paste summary::-webkit-details-marker{display:none}
+  details.paste textarea{display:block;width:100%;max-width:100%;margin-top:8px;font-family:"EB Garamond",serif;font-size:16px;color:var(--ink);background:var(--ivory);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;resize:vertical}
 </style>
 </head>
 <body>
@@ -171,7 +196,11 @@
       <div class="money"><span>$</span><input id="f-price" type="number" inputmode="decimal" min="0" step="1" placeholder="65"></div></div>
     <div class="field"><span class="label">Free cancel up to</span>
       <div class="seg" data-name="w"><button type="button" data-v="24">24 hours</button><button type="button" data-v="48">48 hours</button><button type="button" data-v="72">72 hours</button></div>
-      <div class="hint">How long before the tee time the course lets you cancel.</div></div>
+      <div class="hint">How long before the tee time the course lets you cancel. Check your confirmation; courses vary.</div>
+      <div class="vnote" id="vnote"></div>
+      <details class="paste" id="paste"><summary>Paste your confirmation to find it</summary>
+        <textarea id="f-paste" rows="4" placeholder="Paste the confirmation email or text. Nothing leaves your phone."></textarea>
+        <div class="hint" id="paste-out"></div></details></div>
     <div class="field"><span class="label">Payment</span>
       <div class="seg" data-name="pp"><button type="button" data-v="0">Pay at course</button><button type="button" data-v="1">Prepaid</button></div></div>
     <div class="field"><label class="label" for="f-phone">Pro shop phone <i style="text-transform:none;letter-spacing:0">(optional)</i></label>
@@ -215,6 +244,132 @@
     try { const n = new Intl.DateTimeFormat("en-US", {timeZone: tz, timeZoneName: "longGeneric"}).formatToParts(new Date(epoch)).find(x => x.type === "timeZoneName").value; return n.replace(/ Time$/, " time"); }
     catch (_) { return tz; }
   }
+  const TODAY = () => new Date().toISOString().slice(0, 10);
+  const WORDNUM = {"twenty-four": 24, "twenty four": 24, "forty-eight": 48, "forty eight": 48, "seventy-two": 72, "seventy two": 72};
+  function hoursFromText(text) {
+    if (!text) return null;
+    let t = String(text).replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/\s+/g, " ");
+    for (const [w, n] of Object.entries(WORDNUM)) t = t.replace(new RegExp(w + "\\s*(?:-|\\s)?\\s*hours?", "gi"), n + " hours");
+    const re = /(\d{1,3})\s*(?:-|\s)?\s*(hours?|hrs?|days?)\b/gi; let m;
+    while ((m = re.exec(t))) {
+      if (/cancel|refund/i.test(t.slice(Math.max(0, m.index - 160), m.index + m[0].length + 160))) {
+        const n = +m[1] * (/^day/i.test(m[2]) ? 24 : 1);
+        if (n > 0 && n <= 240) return n;
+      }
+    }
+    return null;
+  }
+  const normName = s => String(s || "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/&/g, " ").replace(/\b(the|golf|course|club|links|country|resort|gc|cc|and|at|of)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  function similar(a, b) {
+    a = normName(a); b = normName(b); if (!a || !b) return 0;
+    if ((a.includes(b) || b.includes(a)) && Math.min(a.length, b.length) / Math.max(a.length, b.length) >= 0.6) return 1;
+    const A = new Set(a.split(" ")), B = new Set(b.split(" ")); let i = 0; A.forEach(x => B.has(x) && i++);
+    return i / new Set([...A, ...B]).size;
+  }
+  const kmBetween = (la1, lo1, la2, lo2) => { const p = Math.PI / 180, h = Math.sin((la2 - la1) * p / 2) ** 2 + Math.cos(la1 * p) * Math.cos(la2 * p) * Math.sin((lo2 - lo1) * p / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+  const slugify = s => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, "and").replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function nameVariants(name) {
+    const base = String(name).replace(/\s*\(.*?\)/g, "").split(" - ")[0].trim();
+    const core = base.replace(/\b(golf course|golf club|golf links|golf resort|country club|golf)\b/gi, "").replace(/\s+/g, " ").trim();
+    return [...new Set([base, core + " Golf Course", core + " Golf Club", core + " Country Club"].map(slugify).filter(Boolean))];
+  }
+  let POLICIES = null;
+  const loadPolicies = () => POLICIES || (POLICIES = fetch("policies.json", {cache: "no-store"}).then(r => r.ok ? r.json() : {courses: []}).then(j => j.courses || []).catch(() => []));
+  async function staticPolicy(name, lat, lon) {
+    let best = null, bestKm = 9;
+    for (const c of await loadPolicies()) {
+      const d = kmBetween(lat, lon, c.lat, c.lon);
+      if ((d < 1.5 && similar(c.name, name) >= 0.5) || d < 0.3) if (d < bestKm) { best = c; bestKm = d; }
+    }
+    return best && best.cancel_hours ? {s: best.platform, h: best.cancel_hours, d: best.checked, u: best.source_url} : null;
+  }
+  const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+  async function trutee(path, args) {
+    const r = await fetch("https://backend.trutee.app/api/query", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({path, args, format: "json"})});
+    const j = await r.json(); return j.status === "success" ? j.value : null;
+  }
+  async function liveTrutee(name, lat, lon) {
+    try {
+      const list = await trutee("courses/courseSearch:searchCoursesPublic", {searchQuery: String(name).slice(0, 40), limit: 10}) || [];
+      for (const c of list.filter(c => similar(c.course_name, name) >= 0.6).slice(0, 2)) {
+        const d = await trutee("courses/courseBySlug:getCourseBySlug", {slug: c.slug});
+        if (!d || d.latitude == null || kmBetween(lat, lon, d.latitude, d.longitude) > 3) continue;
+        const h = hoursFromText(((d.bookingPolicyGate || {}).policyHtml || "") + " " + (d.booking_policy || ""));
+        if (h) return {s: "Trutee", h, d: TODAY(), u: "https://trutee.app/courses/" + c.slug};
+      }
+    } catch (_) {}
+    return null;
+  }
+  async function liveKenna(name, lat, lon) {
+    const tries = nameVariants(name).map(async a => {
+      try {
+        const r = await fetch("https://phx-api-be-east-1b.kenna.io/facilities", {headers: {"x-be-alias": a}});
+        if (!r.ok) return null;
+        for (const f of await r.json()) {
+          const loc = f.location || [];
+          if (loc[0] == null || kmBetween(lat, lon, loc[1], loc[0]) > 3 || similar(f.name, name) < 0.5) continue;
+          const h = hoursFromText(f.policy);
+          if (h) return {s: "TeeItUp", h, d: TODAY(), u: `https://${a}.book.teeitup.com/`};
+        }
+      } catch (_) {}
+      return null;
+    });
+    return (await Promise.all(tries)).find(Boolean) || null;
+  }
+  async function verifyPolicy(name, lat, lon) {
+    const [st, tr, ke] = await Promise.all([staticPolicy(name, lat, lon), withTimeout(liveTrutee(name, lat, lon), 7000), withTimeout(liveKenna(name, lat, lon), 7000)]);
+    return tr || st || ke || null;  // Trutee live, then the platform table (TenFore/Chronogolf/TeeItUp/GolfNow), then live TeeItUp
+  }
+  const fmtDay = iso => { try { return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"}); } catch (_) { return iso; } };
+  function badge(b) {
+    if (b.demo && !b.vp) return "";
+    if (b.vp && b.vp.s === "confirmation") return `<div class="vbadge">&#10003; From your confirmation</div>`;
+    if (b.vp) return `<div class="vbadge">&#10003; Cancel policy verified from ${esc(b.vp.s)}, ${esc(fmtDay(b.vp.d))}${b.vp.u ? ` · <a href="${esc(b.vp.u)}" target="_blank" rel="noopener">source</a>` : ""}</div>`;
+    return `<div class="vbadge muted">Cancel window entered by you</div>`;
+  }
+  // ---------- calendar (.ics) ----------
+  const icsEsc = s => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  const icsTime = ms => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  function icsFold(line) {
+    const enc = new TextEncoder(); if (enc.encode(line).length <= 75) return line;
+    const out = []; let cur = "";
+    for (const ch of line) { if (enc.encode(cur + ch).length > (out.length ? 74 : 75)) { out.push(cur); cur = ""; } cur += ch; }
+    out.push(cur); return out.join("\r\n ");
+  }
+  function buildIcs(b) {
+    const link = b.mine ? shareLink([b.raw]) : location.origin + location.pathname;
+    const tee = new Date(b.tee);
+    const desc = [`Tee time: ${b.name}, ${fmt(tee, b.tz, {weekday: "long", month: "short", day: "numeric"})} at ${fmt(tee, b.tz, {hour: "numeric", minute: "2-digit"})} ${b.tzLabel}.`,
+      `Cancel by ${fmtWhen(new Date(b.deadline), b.tz)} ${b.tzLabel}.`, b.cancelHow || "", b.phone ? `Pro shop: ${b.phone}` : "", `Check the rain: ${link}`].filter(Boolean).join("\n");
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fore-cast//Rain check//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+      `UID:${b.id}-${b.tee}-cancel@fore-cast`, `DTSTAMP:${icsTime(Date.now())}`, `DTSTART:${icsTime(b.deadline)}`, `DTEND:${icsTime(b.deadline + 15 * 60e3)}`,
+      `SUMMARY:${icsEsc("Cancel deadline: " + b.name)}`, `LOCATION:${icsEsc([b.name, b.city].filter(Boolean).join(", "))}`, `DESCRIPTION:${icsEsc(desc)}`, `URL:${link}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc("Fore-cast: 24 hours until the cancel deadline for " + b.name)}`, "TRIGGER:-PT24H", "END:VALARM",
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc("Fore-cast: 2 hours until the cancel deadline for " + b.name)}`, "TRIGGER:-PT2H", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"];
+    return L.map(icsFold).join("\r\n") + "\r\n";
+  }
+  function downloadIcs(b) {
+    const ics = buildIcs(b), name = slugify(b.name) + "-cancel-deadline.ics";
+    window.__lastIcs = ics;
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); return; }
+    const url = URL.createObjectURL(new Blob([ics], {type: "text/calendar;charset=utf-8"}));
+    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  // ---------- sample round for first-time visitors (never saved) ----------
+  let demoVp = null;
+  function demoBooking() {
+    const tz = "America/Los_Angeles";
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date(Date.now() + 3 * 24 * HOUR)).map(x => [x.type, x.value]));
+    const tee = zonedToEpoch(`${p.year}-${p.month}-${p.day}T09:00`, tz);
+    const w = demoVp ? demoVp.h : 24;
+    return {id: "demo", demo: true, mine: false, name: "Torrey Pines South Course", city: "La Jolla, CA", lat: 32.8969, lon: -117.2454, tz, tzLabel: tzName(tz, tee),
+      tee, dur: 4.5, fee: null, details: "Eighteen holes", feeLabel: "Sample round · not a booking", deadline: tee - w * HOUR, vp: demoVp,
+      cancelHow: demoVp ? `Torrey Pines lists a ${w}-hour cancel window. Your own course's deadline and countdown show here.` : "Example only. Your own course's cancel deadline and countdown show here.",
+      phone: "", link: null, thresholds: scaleThresholds(null, w)};
+  }
+  const demoOn = () => !tripMode && localStorage.getItem("fc-demo-off") !== "1" && !rounds.some(r => { try { const b = fromRound(r); return Date.now() < b.tee + b.dur * HOUR; } catch (_) { return false; } });
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 3200); }
 
   // ---------- thresholds: scaled from price and cancel window like the hand-set St. George ones ----------
@@ -233,18 +388,19 @@
     return {id: r.id, mine: true, raw: r, name: r.n, city: r.c, lat: r.la, lon: r.lo, tz: r.tz, tzLabel: tzName(r.tz, tee),
       tee, dur: r.h == 18 ? 4.5 : 2, fee, details: (r.h == 18 ? "Eighteen" : "Nine") + " holes",
       feeLabel: fee == null ? "" : `$${fee % 1 ? fee.toFixed(2) : fee} per person · ${+r.pp ? "prepaid" : "pay at course"}`,
-      deadline: tee - w * HOUR, cancelHow: +r.pp ? `Prepaid. Cancel at least ${w} hours ahead.` : `Free cancel up to ${w} hours ahead.`,
+      deadline: tee - w * HOUR, vp: r.vp && +r.vp.h === w ? r.vp : null,
+      cancelHow: +r.pp ? `Prepaid. Cancel at least ${w} hours ahead.` : `Free cancel up to ${w} hours ahead.`,
       phone: r.ph || "", link: null, thresholds: scaleThresholds(fee, w)};
   }
   function fromTrip(b, cfg) {
     const tee = Date.parse(b.tee_time);
     return {id: "trip-" + b.id, mine: false, name: b.name, city: b.city, lat: b.latitude, lon: b.longitude, tz: cfg.timezone, tzLabel: cfg.zone_label || tzName(cfg.timezone, tee),
       tee, dur: b.duration_hours || 2, fee: b.fee_usd, details: b.details, feeLabel: b.fee_label, deadline: Date.parse(b.cancel_deadline),
-      cancelHow: b.cancel_how, phone: b.cancel_phone, link: b.cancel_link, thresholds: b.thresholds};
+      cancelHow: b.cancel_how, phone: b.cancel_phone, link: b.cancel_link, thresholds: b.thresholds, vp: null};
   }
   const loadRounds = () => { try { rounds = JSON.parse(localStorage.getItem(KEY_ROUNDS) || "[]"); } catch (_) { rounds = []; } };
   const saveRounds = () => localStorage.setItem(KEY_ROUNDS, JSON.stringify(rounds));
-  const allBookings = () => trip.concat(rounds.map(fromRound)).sort((a, b) => a.tee - b.tee);
+  const allBookings = () => trip.concat(rounds.map(fromRound), demoOn() ? [demoBooking()] : []).sort((a, b) => a.tee - b.tee);
 
   // ---------- Jon's trip: AES-GCM ciphertext, key only in his link ----------
   async function loadTrip() {
@@ -257,11 +413,12 @@
       const key = await crypto.subtle.importKey("raw", Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0)), "AES-GCM", false, ["decrypt"]);
       const cfg = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12)}, key, buf.slice(12))));
       trip = cfg.bookings.map(b => fromTrip(b, cfg)); tripMode = true;
+      for (const b of trip) b.vp = await staticPolicy(b.name, b.lat, b.lon);
     } catch (e) { trip = []; tripMode = false; }
   }
 
   // ---------- share links ----------
-  const packRound = r => ({id: r.id, n: r.n, c: r.c, la: +(+r.la).toFixed(5), lo: +(+r.lo).toFixed(5), tz: r.tz, d: r.d, t: r.t, h: +r.h, f: r.f, w: +r.w, pp: +r.pp, ph: r.ph || undefined});
+  const packRound = r => ({id: r.id, n: r.n, c: r.c, la: +(+r.la).toFixed(5), lo: +(+r.lo).toFixed(5), tz: r.tz, d: r.d, t: r.t, h: +r.h, f: r.f, w: +r.w, pp: +r.pp, ph: r.ph || undefined, vp: r.vp || undefined});
   const shareLink = list => location.origin + location.pathname + "#r=" + b64uEnc(JSON.stringify(list.map(packRound)));
   async function share(list) {
     const url = shareLink(list);
@@ -278,7 +435,8 @@
       let n = 0;
       for (const r of list) {
         if (!r || !r.n || r.la == null || r.lo == null || !r.tz || !r.d || !r.t) continue;
-        const clean = {id: String(r.id || uid()).slice(0, 12), n: String(r.n).slice(0, 80), c: String(r.c || "").slice(0, 80), la: +r.la, lo: +r.lo, tz: String(r.tz), d: String(r.d).slice(0, 10), t: String(r.t).slice(0, 5), h: +r.h === 18 ? 18 : 9, f: r.f == null || r.f === "" ? null : +r.f, w: [24, 48, 72].includes(+r.w) ? +r.w : 24, pp: +r.pp ? 1 : 0, ph: String(r.ph || "").slice(0, 20)};
+        const clean = {id: String(r.id || uid()).slice(0, 12), n: String(r.n).slice(0, 80), c: String(r.c || "").slice(0, 80), la: +r.la, lo: +r.lo, tz: String(r.tz), d: String(r.d).slice(0, 10), t: String(r.t).slice(0, 5), h: +r.h === 18 ? 18 : 9, f: r.f == null || r.f === "" ? null : +r.f, w: Number.isInteger(+r.w) && +r.w > 0 && +r.w <= 240 ? +r.w : 24, pp: +r.pp ? 1 : 0, ph: String(r.ph || "").slice(0, 20),
+          vp: r.vp && Number.isInteger(+r.vp.h) ? {s: String(r.vp.s || "").slice(0, 30), h: +r.vp.h, d: String(r.vp.d || "").slice(0, 10), u: /^https:\/\//.test(r.vp.u || "") ? String(r.vp.u).slice(0, 200) : undefined} : undefined};
         try { zonedToEpoch(`${clean.d}T${clean.t}`, clean.tz); } catch (_) { continue; }
         const i = rounds.findIndex(x => x.id === clean.id);
         if (i >= 0) rounds[i] = clean; else rounds.push(clean);
@@ -334,7 +492,7 @@
     const verdict = cancel ? "cancel" : watch ? "watch" : "keep";
     const pct = Math.round(pr * 100) + "% wash-out risk";
     let reason;
-    if (ev == null) reason = `${pct}. No price entered, so this is the forecast alone.`;
+    if (ev == null) reason = b.demo ? `${pct}. Sample round, so the call uses the forecast alone.` : `${pct}. No price entered, so this is the forecast alone.`;
     else if (verdict === "keep") reason = `${pct}, about ${money(ev)} at stake. Cancel line is ${money(cEV)}.`;
     else if (verdict === "watch") reason = ev >= wEV ? `${pct}, about ${money(ev)} at stake. Past the ${money(wEV)} watch line; cancel line is ${money(cEV)}.` : `${pct}, past the ${Math.round((t.watch_p ?? 0.25) * 100)}% watch line. About ${money(ev)} at stake.`;
     else reason = ev >= cEV ? `${pct}, about ${money(ev)} at stake. At or past the ${money(cEV)} cancel line.` : `${pct}, past the ${Math.round((t.cancel_p ?? 0.5) * 100)}% cancel line. About ${money(ev)} at stake.`;
@@ -370,15 +528,18 @@
     const left = b.deadline - now;
     const phone = b.phone ? `<a href="tel:${esc(b.phone.replace(/[^\d+]/g, ""))}">${esc(b.phone)}</a>` : "";
     const link = b.link ? ` · <a href="${esc(b.link)}" target="_blank" rel="noopener">Open booking site</a>` : "";
-    const dl = `<div class="label">Cancel by</div><div class="dl">${fmtWhen(new Date(b.deadline), b.tz)} ${esc(b.tzLabel)}</div>`;
+    const dl = `<div class="label">Cancel by${b.demo ? " (example)" : ""}</div><div class="dl">${fmtWhen(new Date(b.deadline), b.tz)} ${esc(b.tzLabel)}</div>${badge(b)}`;
     if (left <= 0) return `<div class="cancel"><div class="left">${dl}<div class="how">The free-cancel window has closed.${phone ? " To change anything, call " + phone + "." : ""}</div></div><div class="count closed">Cancel window closed</div></div>`;
     return `<div class="cancel"><div class="left">${dl}<div class="how">${esc(b.cancelHow)}${phone ? " Pro shop " + phone + "." : ""}${link}</div></div><div class="count${left < 6 * HOUR ? " soon" : ""}" data-deadline="${b.deadline}">${countdown(left)} left</div></div>`;
   }
   function card(b, slices, now) {
     const tee = b.tee, a = tee - HOUR, e = tee + b.dur * HOUR, T = new Date(tee);
-    const actions = b.mine ? `<div class="actions"><button data-act="share" data-id="${esc(b.id)}">Share</button><button data-act="edit" data-id="${esc(b.id)}">Edit</button><button class="del" data-act="del" data-id="${esc(b.id)}">Remove</button></div>` : "";
+    const cal = now < b.deadline ? `<button data-act="cal" data-id="${esc(b.id)}">Calendar</button>` : "";
+    const actions = b.demo ? `<div class="actions"><button data-act="add">Add mine</button><button class="del" data-act="hidedemo" style="color:var(--muted)">Hide sample</button></div>`
+      : b.mine ? `<div class="actions"><button data-act="share" data-id="${esc(b.id)}">Share</button>${cal}<button data-act="edit" data-id="${esc(b.id)}">Edit</button><button class="del" data-act="del" data-id="${esc(b.id)}">Remove</button></div>`
+      : cal ? `<div class="actions">${cal}</div>` : "";
     const head = call => `
-      <div class="top"><div>
+      ${b.demo ? '<div class="label demo-tag">Sample · live forecast</div>' : ""}<div class="top"><div>
         <div class="label">${esc(b.city)}</div>
         <h2>${esc(b.name)}</h2>
         <div class="when"><b>${fmt(T, b.tz, {weekday:"long", month:"short", day:"numeric"})} · ${fmt(T, b.tz, {hour:"numeric", minute:"2-digit"})}</b> <span class="meta">${esc(b.tzLabel)}</span></div>
@@ -400,7 +561,7 @@
       const prob = x.prob ?? 0;
       return `<div class="${cls.join(" ")}" title="${esc(LABEL[x.code] || "")}"><div class="pct">${x.prob == null ? "–" : prob + "%"}</div><div class="bar"><div class="fill" style="height:${Math.max(prob, 2)}%"></div></div><div class="hr">${hourLbl(new Date(x.start), b.tz)}</div><div class="amt">${amt(x.p)}</div></div>`;
     }).join("");
-    return `<article class="card">${head(`<div class="call ${s.verdict}">${{keep:"Keep", watch:"Watch", cancel:"Cancel"}[s.verdict]}</div>`)}<p class="reason">${esc(s.reason)}</p>
+    return `<article class="card${b.demo ? " demo" : ""}">${head(`<div class="call ${s.verdict}">${{keep:"Keep", watch:"Watch", cancel:"Cancel"}[s.verdict]}</div>`)}<p class="reason">${esc(s.reason)}</p>
       <div class="chart" role="img" aria-label="Hourly rain chance during the round">${cols}</div>
       <div class="legend"><span>Chance of rain · inches per hour</span><span>${sl.some(x => x.src === "hrrr") ? "HRRR 3 km" : "Best-match model"}</span></div>
       <p class="summary">${esc(summarize(sl, a, e, after, b.tz))}</p>
@@ -412,16 +573,17 @@
     const bySlices = {};
     if (cache && cache.data) cache.data.forEach((loc, i) => { bySlices[cache.locs[i]] = parseSlices(loc); });
     $("trip").textContent = tripMode ? "St. George · Rain check" : "Rain check for your tee time";
+    const realUpcoming = upcoming.filter(b => !b.demo);
     let html = upcoming.map(b => card(b, cache ? (bySlices[locKey(b)] || (cache.locs.includes(locKey(b)) ? [] : undefined)) : undefined, now)).join("");
-    if (!upcoming.length) html = `<article class="card welcome"><div class="label">Welcome</div><h2>Will it rain on your round?</h2>
+    if (!realUpcoming.length) html = `<article class="card welcome"><div class="label">Welcome</div><h2>Will it rain on your round?</h2>
       <p>Add your course and tee time. Fore-cast checks the hour-by-hour rain forecast at the course and tells you whether to keep it, watch it, or cancel before the deadline.</p>
       <ul class="steps"><li>Search your course</li><li>Pick the date and tee time</li><li>Check back any time, it updates itself</li></ul>
-      <button class="btn" data-act="add">Add your first tee time</button></article>`;
+      <button class="btn" data-act="add">Add your first tee time</button></article>` + html;
     if (played.length) html += `<div class="playedwrap"><div class="label" style="margin:0 4px 4px">Played</div>${played.map(b => `<div class="played"><b>${esc(b.name)}</b><span>${fmt(new Date(b.tee), b.tz, {weekday:"short", month:"short", day:"numeric"})}</span></div>`).join("")}</div>`;
     $("cards").innerHTML = html;
-    $("btns").innerHTML = upcoming.length ? `<button class="btn" data-act="add">Add a tee time</button>${rounds.length > 1 ? '<button class="btn ghost" data-act="shareall">Share my tee times</button>' : ""}` : "";
+    $("btns").innerHTML = realUpcoming.length ? `<button class="btn" data-act="add">Add a tee time</button>${rounds.length > 1 ? '<button class="btn ghost" data-act="shareall">Share my tee times</button>' : ""}` : "";
     const st = $("status");
-    if (!upcoming.length) st.innerHTML = "";
+    if (!realUpcoming.length && !upcoming.length) st.innerHTML = "";
     else if (cache && cache.at) st.innerHTML = `${cache.stale ? "Offline · forecast from" : "Updated"} ${fmt(new Date(cache.at), null, {weekday:"short", hour:"numeric", minute:"2-digit", timeZoneName:"short"})}<button class="linkbtn" style="padding-left:10px" data-act="refresh">Refresh</button>`;
     else st.innerHTML = cache === null ? "Checking the skies…" : `Forecast unavailable<button class="linkbtn" style="padding-left:10px" data-act="refresh">Try again</button>`;
     $("footer").querySelector(".forget")?.remove();
@@ -454,6 +616,11 @@
 
   // ---------- add / edit sheet ----------
   const form = $("form");
+  function ensureW(h) {
+    const seg = form.querySelector('.seg[data-name="w"]');
+    if (!h || seg.querySelector(`button[data-v="${h}"]`)) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "custom"; b.dataset.v = h; b.textContent = `${h} hours`; seg.appendChild(b);
+  }
   function setSeg(name, v) { form.querySelectorAll(`.seg[data-name="${name}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v == v)); }
   const segVal = name => form.querySelector(`.seg[data-name="${name}"] button.on`)?.dataset.v;
   form.querySelectorAll(".seg").forEach(s => s.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSeg(s.dataset.name, b.dataset.v); }));
@@ -468,7 +635,12 @@
     $("f-time").value = r ? r.t : "";
     $("f-price").value = r && r.f != null ? r.f : "";
     $("f-phone").value = r ? r.ph || "" : "";
+    form.querySelectorAll(".seg button.custom").forEach(x => x.remove());
+    if (r) ensureW(r.w);
     setSeg("h", r ? r.h : 18); setSeg("w", r ? r.w : 24); setSeg("pp", r ? r.pp : 0);
+    if (sel && r && r.vp) { if (r.vp.s === "confirmation") sel.pasteH = r.vp.h; else sel.policy = r.vp; }
+    $("vnote").textContent = r && r.vp ? (r.vp.s === "confirmation" ? `From your confirmation: ${r.vp.h}-hour cancel window.` : `Verified from ${r.vp.s}: ${r.vp.h}-hour cancel window.`) : ""; $("vnote").className = "vnote";
+    $("f-paste").value = ""; $("paste-out").textContent = ""; $("paste").open = false;
     $("ferr").textContent = "";
     document.body.classList.add("sheet-open");
     if (!r) setTimeout(() => $("f-course").focus(), 320);
@@ -505,7 +677,24 @@
     const r = results[+b.dataset.i];
     sel = {name: r.name, city: r.city.replace(/ · .*/, ""), lat: r.lat, lon: r.lon, tz: null};
     $("f-course").value = r.name; $("sugg").innerHTML = ""; $("picked").textContent = r.city;
+    const mySel = sel;
+    $("vnote").className = "vnote muted"; $("vnote").textContent = "Looking up this course's cancel policy…";
+    verifyPolicy(r.name, r.lat, r.lon).then(v => {
+      if (sel !== mySel) return;
+      if (v) { mySel.policy = v; ensureW(v.h); setSeg("w", v.h); $("vnote").className = "vnote"; $("vnote").innerHTML = `&#10003; Verified from ${esc(v.s)}: ${v.h}-hour cancel window.`; }
+      else { $("vnote").className = "vnote muted"; $("vnote").textContent = "Couldn't find this course's policy online. Pick the window from your confirmation."; }
+    });
     try { sel.tz = await fetchTz(r.lat, r.lon); if (sel && sel.name === r.name) $("picked").textContent = [r.city, tzName(sel.tz, Date.now())].filter(Boolean).join(" · "); } catch (_) {}
+  });
+  let pasteT = null;
+  $("f-paste").addEventListener("input", () => {
+    clearTimeout(pasteT);
+    pasteT = setTimeout(() => {
+      const t = $("f-paste").value.trim(); if (!t) { $("paste-out").textContent = ""; return; }
+      const h = hoursFromText(t);
+      if (h) { if (sel) sel.pasteH = h; ensureW(h); setSeg("w", h); $("paste-out").textContent = `Found a ${h}-hour cancel window. Selected above.`; }
+      else $("paste-out").textContent = "No cancel window found in that text. Pick one above.";
+    }, 250);
   });
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -515,7 +704,9 @@
     if (!d) return err("Add the date."); if (!t) return err("Add the tee time.");
     if (f !== "" && !(+f >= 0)) return err("Price should be a number.");
     if (!sel.tz) { try { sel.tz = await fetchTz(sel.lat, sel.lon); } catch (_) { return err("Couldn't look up the course's time zone. Try again."); } }
-    const r = {id: editing || uid(), n: sel.name, c: sel.city, la: sel.lat, lo: sel.lon, tz: sel.tz, d, t: t.slice(0, 5), h: +segVal("h"), f: f === "" ? null : +f, w: +segVal("w"), pp: +segVal("pp"), ph: $("f-phone").value.trim()};
+    const w = +segVal("w");
+    const vp = sel.policy && +sel.policy.h === w ? sel.policy : sel.pasteH === w ? {s: "confirmation", h: w, d: TODAY()} : undefined;
+    const r = {id: editing || uid(), n: sel.name, c: sel.city, la: sel.lat, lo: sel.lon, tz: sel.tz, d, t: t.slice(0, 5), h: +segVal("h"), f: f === "" ? null : +f, w, pp: +segVal("pp"), ph: $("f-phone").value.trim(), vp};
     const i = rounds.findIndex(x => x.id === r.id);
     if (i >= 0) rounds[i] = r; else rounds.push(r);
     saveRounds(); closeSheet(); toast(editing ? "Saved." : "Tee time added."); editing = null;
@@ -532,6 +723,8 @@
     else if (act === "share" && r) share([r]);
     else if (act === "shareall") share(rounds);
     else if (act === "del" && r && confirm(`Remove ${r.n}?`)) { rounds = rounds.filter(x => x !== r); saveRounds(); render(); }
+    else if (act === "cal") { const bk = allBookings().find(x => x.id === b.dataset.id); if (bk) downloadIcs(bk); }
+    else if (act === "hidedemo") { localStorage.setItem("fc-demo-off", "1"); render(); }
     else if (act === "forget") { localStorage.removeItem(KEY_TRIP); location.replace(location.pathname); }
   });
   setInterval(() => {
@@ -546,8 +739,8 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(false); });
   window.addEventListener("hashchange", async () => { importFromHash(); await loadTrip(); load(true); });
 
-  window.Forecast = {shareLink: () => shareLink(rounds)};
-  (async () => { loadRounds(); importFromHash(); prunePlayed(); await loadTrip(); load(true); })();
+  window.Forecast = {shareLink: () => shareLink(rounds), hoursFromText, verifyPolicy};
+  (async () => { loadRounds(); importFromHash(); prunePlayed(); await loadTrip(); if (demoOn()) demoVp = await withTimeout(staticPolicy("Torrey Pines South Course", 32.8969, -117.2454), 3000); load(true); })();
 })();
 </script>
 </body>
